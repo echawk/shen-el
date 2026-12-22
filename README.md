@@ -118,6 +118,26 @@ bin/shen-el --help
 Leave the REPL with `(shen-elisp.exit)`; `(shen-elisp.exit N)` sets the exit
 status.
 
+## Bifrost
+
+Shen/Elisp is supported as a port in [Bifrost](https://github.com/pyrex41/bifrost),
+the Shen port comparison harness. Bifrost drives `bin/shen-el` through its
+`eval`, `script`, `repl`, and `--version` commands and includes it in the
+agreement matrix against other Shen ports.
+
+To use with Bifrost, check out this repo alongside the other ports (e.g. as
+`../shen-elisp`) and run:
+
+```sh
+bifrost impls --versions          # lists shen-elisp when the launcher resolves
+bifrost eval -e '(+ 1 2)' --impl shen-elisp
+bifrost repl --impl shen-elisp
+```
+
+The adapter is experimental (Emacs 29.1+ required) and tracks ShenOSKernel 43.7.
+See [pyrex41/bifrost#49](https://github.com/pyrex41/bifrost/issues/49) and
+[pyrex41/bifrost#50](https://github.com/pyrex41/bifrost/pull/50).
+
 ## License
 
 BSD 3-Clause. The kernel sources and generated code are © Mark Tarver; see
